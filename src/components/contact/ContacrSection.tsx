@@ -22,12 +22,13 @@ export default function ContactSection() {
         </p>
 
         {/* CONTACT INFO BOX */}
-          <div className="bg-[#F5F5F5] rounded-xl mt-10 max-w-[1200px] mx-auto w-full">
+        <div className=" w-full flex flex-col lg:flex-row gap-4 mt-10 ">
+          <div className="bg-[#F5F5F5] rounded-xl w-full lg:w-[65%]  ">
 
-             <div className="  rounded-2xl p-6 flex flex-col md:flex-row gap-6 justify-between">
+             <div className="  rounded-2xl p-6 flex flex-col md:flex-row flex-wrap gap-6">
 
           {/* PHONE */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 text-nowrap">
             <div className="bg-[#AD46FF] text-white p-3 rounded-lg">
               <FiPhone />
             </div>
@@ -121,24 +122,24 @@ export default function ContactSection() {
         </div>
 
           </div>
+  <div className="lg:w-[35%] w-full">
 
-      </div>
-    </section>
-
-   <section className="w-full py-10">
-  <div className="w-full">
-
-    <div className="w-full h-[300px] md:h-[450px] overflow-hidden shadow-md">
+    <div className="w-full h-[350px] md:h-[400px] lg:h-full overflow-hidden ">
       <iframe
         src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d114041.77496233252!2d88.451481!3d26.718661!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39e441bd69bc232b%3A0xe14ccb38a039f2de!2sGhogomali%2C%20Siliguri%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1775040515858!5m2!1sen!2sin"
-        className="w-full h-full border-0"
+        className="w-full h-full border-0 rounded-2xl"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
       ></iframe>
     </div>
 
   </div>
-</section>
+          </div>
+
+      </div>
+    </section>
+
+
      </section>
     
 

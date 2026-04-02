@@ -72,10 +72,12 @@ export default function FormModal({
   onClose,
   courses,
   mode = "modal",
+  defaultCourseId
 }: {
   onClose?: () => void;
   courses: CourseDoc[];
   mode: "modal" | "inline";
+  defaultCourseId?:string
 }) {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -466,6 +468,7 @@ export default function FormModal({
             <div className="rounded-[10px] overflow-hidden">
               <select
                 name="courseId"
+                 defaultValue={defaultCourseId} 
                 required
                 className={`${inputClass} rounded-tl-[10px] rounded-tr-[10px]`}
               >

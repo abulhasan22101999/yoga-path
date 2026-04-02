@@ -1,134 +1,108 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { FiArrowRight } from "react-icons/fi";
-import { FiUser, FiBriefcase, FiHome, FiActivity } from "react-icons/fi";
+import FormModal from "../global/FormModal";
 
-export default function AboutJoinSection() {
+export interface WhoJoinItem {
+  icon: React.ReactNode;
+  title: string;
+  desc: string;
+}
+
+export interface AboutJoinProps {
+  image: string;
+  title: string;
+  description: string;
+  whoJoin: WhoJoinItem[];
+  courseId: string;
+  courses: any[]
+}
+
+const AboutJoinSection = ({ data }: { data: AboutJoinProps }) => {
+
+   const [openForm, setOpenForm] = useState(false);
   return (
-    <section className="w-full bg-[#f5f5f5] py-16 px-4">
-      <div className="max-w-[1320px] mx-auto grid lg:grid-cols-2 gap-10 items-center">
-
-        {/* LEFT IMAGE + BUTTONS */}
-        <div>
-          {/* IMAGE */}
-          <div className="rounded-2xl overflow-hidden">
+    <section className="w-full py-8 lg:py-16 px-4">
+      <div className="max-w-[1320px] mx-auto w-full flex flex-col lg:flex-row gap-10 items-stretch">
+        <div className="flex flex-col h-full w-full lg:w-[40%]">
+          <div className="relative w-full min-h-[300px] sm:min-h-[400px] lg:min-h-[500px] h-full rounded-2xl overflow-hidden">
             <Image
-              src="/assets/new-img/courseabout.png"
+              src={data.image}
               alt="Yoga"
-              width={600}
-              height={500}
-              className="w-full h-auto object-cover"
+              fill
+              className="object-cover"
+              priority
             />
           </div>
 
-          {/* BUTTONS */}
-          <div className="flex gap-4 mt-6 flex-wrap">
-            <button className="px-6 py-3 rounded-full text-white 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+            <button
+              onClick={() => setOpenForm(true)}
+              className="w-full px-6 py-3 rounded-full text-white 
               bg-[linear-gradient(90deg,#AD46FF_0%,#9333EA_100%)] 
-              flex items-center gap-2">
+              flex items-center justify-center gap-2 hover:opacity-90 transition"
+            >
               Enroll Now <FiArrowRight />
             </button>
 
-            <button className="px-6 py-3 rounded-full text-white 
-              bg-green-600 flex items-center gap-2">
+            <button
+              onClick={() => setOpenForm(true)}
+              className="w-full px-6 py-3 rounded-full text-white 
+              bg-green-600 flex items-center justify-center gap-2 hover:bg-green-700 transition"
+            >
               Join Trial @ ₹99 <FiArrowRight />
             </button>
           </div>
         </div>
 
-        {/* RIGHT CONTENT */}
-        <div>
-
-          {/* TITLE */}
-          <h2 className="text-3xl md:text-4xl font-bold leading-snug">
-            <span className="text-[#AD46FF]">
-              Empowering Holistic Wellness Through
-            </span>
-            <br />
-            <span className="text-green-600">
-              Traditional Yoga in Siliguri
+        <div className="flex flex-col gap-2 w-full lg:w-[60%]">
+          <h2 className="text-2xl md:text-2xl lg:text-3xl font-semibold leading-snug">
+            <span className="bg-linear-to-r from-defined-purple to-defined-green bg-clip-text text-transparent">
+              {data.title}
             </span>
           </h2>
 
-          {/* DESCRIPTION */}
-          <p className="mt-4 text-gray-600 leading-relaxed">
-            Welcome to our Siliguri-based yoga community where tradition meets
-            modern wellness. With over a decade of teaching experience, we are
-            dedicated to guiding individuals toward healthier bodies and calmer
-            minds. Our classes combine classical yoga philosophy, asanas,
-            pranayama, and meditation techniques to create a complete wellness
-            journey.
-          </p>
+          <div
+            className=" text-gray-600 leading-relaxed text-xs md:text-sm"
+            dangerouslySetInnerHTML={{ __html: data.description }}
+          ></div>
 
-          <p className="mt-3 text-gray-600 leading-relaxed">
-            We believe yoga is not just exercise but a lifestyle that builds
-            strength, flexibility, balance, and inner peace.
-          </p>
-
-          {/* WHO SHOULD JOIN */}
-          <div className="mt-8">
-            <h3 className="text-2xl font-bold text-[#AD46FF]">
+          <div className="">
+            <h3 className="text-xl sm:text-2xl font-bold text-[#AD46FF]">
               Who Should Join?
             </h3>
 
-            <div className="grid grid-cols-2 gap-6 mt-4">
-
-              {/* ITEM */}
-              <div className="flex gap-3">
-                <div className="bg-green-100 text-green-600 p-2 rounded-md">
-                  <FiUser />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-4">
+              {data.whoJoin.map((item, i) => (
+                <div key={i} className="flex gap-3">
+                  <div className=" w-auto">
+                    <div className="bg-green-100 text-green-600 p-2 rounded-md size-[2.5rem] flex justify-center items-center">
+                      {item.icon}
+                    </div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold">{item.title}</h4>
+                    <p className="text-sm text-gray-600">{item.desc}</p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-semibold">Beginners</h4>
-                  <p className="text-sm text-gray-600">
-                    No prior experience needed. We start from the basics.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-3">
-                <div className="bg-green-100 text-green-600 p-2 rounded-md">
-                  <FiBriefcase />
-                </div>
-                <div>
-                  <h4 className="font-semibold">Professionals</h4>
-                  <p className="text-sm text-gray-600">
-                    Fix posture and de-stress after long hours of work.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-3">
-                <div className="bg-green-100 text-green-600 p-2 rounded-md">
-                  <FiHome />
-                </div>
-                <div>
-                  <h4 className="font-semibold">Homemakers</h4>
-                  <p className="text-sm text-gray-600">
-                    Rejuvenate your energy and find time for yourself.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-3">
-                <div className="bg-green-100 text-green-600 p-2 rounded-md">
-                  <FiActivity />
-                </div>
-                <div>
-                  <h4 className="font-semibold">Seniors</h4>
-                  <p className="text-sm text-gray-600">
-                    Gentle movements tailored for mobility and joint health.
-                  </p>
-                </div>
-              </div>
-
+              ))}
             </div>
           </div>
-
         </div>
-
       </div>
+
+         {openForm && (
+              <FormModal
+                mode="modal"
+                onClose={() => setOpenForm(false)}
+                courses={data.courses}
+                defaultCourseId={data.courseId}
+              />
+            )}
     </section>
   );
-}
+};
+
+export default AboutJoinSection;
